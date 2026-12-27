@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light;
+  --page: #f9f9f9;
+  --surface: #ffffff;
+  --foreground: #191919;
+  --muted: #666666;
+  --line: #e7e7e7;
+  --grid: #e7e7e7;
+  --axis: #c2c2c2;
+  --track: #cce3fd;
+  --accent: #257de0;
+  --dot: #a3a3a3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --page: #0b0b0b;
+    --surface: #191919;
+    --foreground: #efefef;
+    --muted: #9c9c9c;
+    --line: #303030;
+    --grid: #303030;
+    --axis: #474747;
+    --track: #0e3d7e;
+    --accent: #338ced;
+    --dot: #6b6b6b;
+  }
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-accent: var(--accent);
+  --font-sans: system-ui, -apple-system, "Segoe UI", "Malgun Gothic",
+    "Apple SD Gothic Neo", sans-serif;
+}
+
+body {
+  background: var(--page);
+  color: var(--foreground);
+}
+
+/* 두 개를 겹쳐 쓰는 범위 슬라이더: 트랙은 클릭을 통과시키고 손잡이만 반응한다. */
+.range-thumb {
+  appearance: none;
+  position: absolute;
+  inset-block: 0;
+  left: -10px;
+  width: calc(100% + 20px);
+  margin: 0;
+  background: transparent;
+  pointer-events: none;
+  outline: none;
+}
+
+.range-thumb::-webkit-slider-thumb {
+  appearance: none;
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--axis);
+  cursor: grab;
+}
+
+.range-thumb::-moz-range-thumb {
+  box-sizing: border-box;
+  pointer-events: auto;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--axis);
+  cursor: grab;
+}
+
+.range-thumb:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 3px var(--foreground);
+}
+
+.range-thumb:focus-visible::-moz-range-thumb {
+  box-shadow: 0 0 0 3px var(--foreground);
+}
